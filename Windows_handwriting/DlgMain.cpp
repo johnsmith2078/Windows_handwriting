@@ -181,3 +181,13 @@ void DlgMain::SLOT_timeout()
     autoinput = true;
 }
 
+#include <QScreen>
+void DlgMain::on_pushButton_clicked()
+{
+    QPixmap pix = ui->label->grab();
+    pix.save("ddd.jpg");
+    QList<QScreen *> screen = QGuiApplication::screens();
+    QScreen* pScr = screen.at(0);
+    WId hShow = ui->label->winId();
+    pScr->grabWindow(hShow).save("111.png","png");
+}

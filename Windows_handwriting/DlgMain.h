@@ -45,6 +45,8 @@ private slots:
     void on_Btn_clear_clicked();
     void SLOT_timeout();//自动输入槽
 
+    void on_pushButton_clicked();
+
 private:
     Ui::DlgMain *ui;
 };

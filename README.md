@@ -1,5 +1,7 @@
 # QT集成Windows手写输入法
 
+> 关键词：qt、手写输入法、顾客签名
+>
 > 此 Demo 是利用 windows Tablet_PC_SDK 版本，实现的在Windows下实现手写识别，截签名按钮是将签名的区域截取保存成png图片，整体效果如下：
 
 ![效果](效果.gif)

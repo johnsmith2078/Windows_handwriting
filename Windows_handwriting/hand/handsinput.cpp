@@ -26,8 +26,7 @@ void handsInput::inputInit(HWND hwnd)
     // 使用默认的识别器创建一个识别上下文
     // 这个上下文会被所有的识别对象使用
     hr = CoCreateInstance(CLSID_InkRecognizerContext,NULL, CLSCTX_INPROC_SERVER,IID_IInkRecognizerContext,(void **) &g_pIInkRecoContext);
-    if (FAILED(hr))
-    {
+    if (FAILED(hr)) {
         qDebug() << "没有安装手写识别软件=";
         return ;
     }

@@ -30,6 +30,7 @@ public:
     ////////////
 protected:
     void mouseReleaseEvent(QMouseEvent *e);
+    void mousePressEvent(QMouseEvent *e);
 private slots:
     void on_Btn_delete_clicked();
     void on_Btn_word1_clicked();

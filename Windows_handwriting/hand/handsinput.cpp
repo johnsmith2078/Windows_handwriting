@@ -41,7 +41,7 @@ void handsInput::inputInit(HWND hwnd)
         return ;
 
     // 将墨迹对象关联一个 hWnd 的窗口
-    hr = g_pIInkCollector->put_hWnd((long)hwnd);
+    hr = g_pIInkCollector->put_hWnd((LONG_PTR)hwnd);
     if (FAILED(hr))
         return ;
 

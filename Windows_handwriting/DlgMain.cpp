@@ -49,22 +49,39 @@ void DlgMain::input_word(QString new_word)
     on_Btn_clear_clicked();
 }
 
+void DlgMain::mousePressEvent(QMouseEvent *e)
+{
+    // Check if the mouse press is within the label (handwriting area)
+    QPoint labelPos = ui->label->mapFromGlobal(e->globalPos());
+    if (ui->label->rect().contains(labelPos))
+    {
+        // Stop the timer when user starts writing
+        timer->stop();
+    }
+}
+
 void DlgMain::mouseReleaseEvent(QMouseEvent *e)
 {
-    autoinput = false;
-    timer->start(2000);
-    tempRlt.clear();
-    inputs.RegDataEx(tempRlt);
-//    qDebug() << tempRlt.size();
-    ui->Btn_word1->setText(QString::fromUtf8(QByteArray(tempRlt[0].rlt)));
-    ui->Btn_word2->setText(QString::fromUtf8(QByteArray(tempRlt[1].rlt)));
-    ui->Btn_word3->setText(QString::fromUtf8(QByteArray(tempRlt[2].rlt)));
-    ui->Btn_word4->setText(QString::fromUtf8(QByteArray(tempRlt[3].rlt)));
-    ui->Btn_word5->setText(QString::fromUtf8(QByteArray(tempRlt[4].rlt)));
-    ui->Btn_word6->setText(QString::fromUtf8(QByteArray(tempRlt[5].rlt)));
-    ui->Btn_word7->setText(QString::fromUtf8(QByteArray(tempRlt[6].rlt)));
-    ui->Btn_word8->setText(QString::fromUtf8(QByteArray(tempRlt[7].rlt)));
-    ui->Btn_word9->setText(QString::fromUtf8(QByteArray(tempRlt[8].rlt)));
+    // Check if the mouse release is within the label (handwriting area)
+    QPoint labelPos = ui->label->mapFromGlobal(e->globalPos());
+    if (ui->label->rect().contains(labelPos))
+    {
+        autoinput = false;
+        timer->stop(); // Stop any existing timer
+        timer->start(500);
+        tempRlt.clear();
+        inputs.RegDataEx(tempRlt);
+//        qDebug() << tempRlt.size();
+        ui->Btn_word1->setText(QString::fromUtf8(QByteArray(tempRlt[0].rlt)));
+        ui->Btn_word2->setText(QString::fromUtf8(QByteArray(tempRlt[1].rlt)));
+        ui->Btn_word3->setText(QString::fromUtf8(QByteArray(tempRlt[2].rlt)));
+        ui->Btn_word4->setText(QString::fromUtf8(QByteArray(tempRlt[3].rlt)));
+        ui->Btn_word5->setText(QString::fromUtf8(QByteArray(tempRlt[4].rlt)));
+        ui->Btn_word6->setText(QString::fromUtf8(QByteArray(tempRlt[5].rlt)));
+        ui->Btn_word7->setText(QString::fromUtf8(QByteArray(tempRlt[6].rlt)));
+        ui->Btn_word8->setText(QString::fromUtf8(QByteArray(tempRlt[7].rlt)));
+        ui->Btn_word9->setText(QString::fromUtf8(QByteArray(tempRlt[8].rlt)));
+    }
 }
 
 void DlgMain::on_Btn_delete_clicked()

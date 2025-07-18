@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Find required Qt6 components
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets AxContainer)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets AxContainer Quick Qml)
 
 # Enable Qt MOC, UIC, and RCC
 set(CMAKE_AUTOMOC ON)
@@ -33,8 +33,13 @@ set(FORMS
     DlgMain.ui
 )
 
+# Resource files
+set(RESOURCES
+    qml.qrc
+)
+
 # Create executable
-add_executable(${PROJECT_NAME} ${SOURCES} ${HEADERS} ${FORMS})
+add_executable(${PROJECT_NAME} ${SOURCES} ${HEADERS} ${FORMS} ${RESOURCES})
 
 # Link Qt libraries
 target_link_libraries(${PROJECT_NAME}
@@ -42,6 +47,8 @@ target_link_libraries(${PROJECT_NAME}
     Qt6::Gui
     Qt6::Widgets
     Qt6::AxContainer
+    Qt6::Quick
+    Qt6::Qml
 )
 
 # Include directories

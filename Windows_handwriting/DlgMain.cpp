@@ -1,5 +1,6 @@
 #include "DlgMain.h"
 #include "ui_DlgMain.h"
+#include <QQuickWindow>
 
 DlgMain::DlgMain(QWidget *parent)
     : QDialog(parent)
@@ -15,6 +16,26 @@ DlgMain::DlgMain(QWidget *parent)
     timer->setSingleShot(true);//只触发一次
     autoinput = false;
     m_lastFocusTextEdit = nullptr;
+    
+    // 设置窗口属性，使其不拦截鼠标事件
+    setAttribute(Qt::WA_TransparentForMouseEvents, false);
+    setAttribute(Qt::WA_NoMousePropagation, false);
+    
+    // 设置焦点策略
+    setFocusPolicy(Qt::NoFocus);
+    
+    // 设置所有按钮不获取焦点
+    ui->Btn_delete->setFocusPolicy(Qt::NoFocus);
+    ui->Btn_clear->setFocusPolicy(Qt::NoFocus);
+    ui->Btn_word1->setFocusPolicy(Qt::NoFocus);
+    ui->Btn_word2->setFocusPolicy(Qt::NoFocus);
+    ui->Btn_word3->setFocusPolicy(Qt::NoFocus);
+    ui->Btn_word4->setFocusPolicy(Qt::NoFocus);
+    ui->Btn_word5->setFocusPolicy(Qt::NoFocus);
+    ui->Btn_word6->setFocusPolicy(Qt::NoFocus);
+    ui->Btn_word7->setFocusPolicy(Qt::NoFocus);
+    ui->Btn_word8->setFocusPolicy(Qt::NoFocus);
+    ui->Btn_word9->setFocusPolicy(Qt::NoFocus);
 }
 
 DlgMain::~DlgMain()
@@ -208,7 +229,25 @@ void DlgMain::setLastFocusTextEdit(QQuickItem *item)
 void DlgMain::forceFocusLastTextEdit()
 {
     if (m_lastFocusTextEdit) {
-        m_lastFocusTextEdit->setProperty("focus", true);
-        m_lastFocusTextEdit->forceActiveFocus();
+        // 使用QTimer延迟恢复焦点，避免与QWidget事件冲突
+        QTimer::singleShot(50, [this]() {
+            if (m_lastFocusTextEdit) {
+                // 首先激活QML窗口
+                if (m_lastFocusTextEdit->window()) {
+                    m_lastFocusTextEdit->window()->requestActivate();
+                }
+                
+                // 然后设置焦点到文本框
+                m_lastFocusTextEdit->setProperty("focus", true);
+                m_lastFocusTextEdit->forceActiveFocus();
+                
+                // 确保光标可见
+                if (m_lastFocusTextEdit->property("cursorVisible").isValid()) {
+                    m_lastFocusTextEdit->setProperty("cursorVisible", true);
+                }
+                
+                // qDebug() << "焦点已恢复到:" << m_lastFocusTextEdit->objectName();
+            }
+        });
     }
 }

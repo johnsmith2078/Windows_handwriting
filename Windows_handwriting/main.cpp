@@ -4,6 +4,7 @@
 #include <QQuickWindow>
 #include <QWindow>
 #include <QDebug>
+#include <QTimer>
 
 int main(int argc, char *argv[])
 {
@@ -30,8 +31,27 @@ int main(int argc, char *argv[])
     dlgMain->winId(); // 创建句柄
     dlgMain->windowHandle()->setParent(qmlWindow);
     
-    // 设置位置和大小
-    dlgMain->setGeometry(0, 100, dlgMain->width(), dlgMain->height());
+    // 设置无边框窗口样式
+    dlgMain->setWindowFlags(Qt::FramelessWindowHint | Qt::Tool);
+    
+    // 定义位置和大小更新函数
+    auto updateDialogGeometry = [qmlWindow, dlgMain]() {
+        int windowWidth = qmlWindow->width();
+        int windowHeight = qmlWindow->height();
+        int dialogHeight = windowHeight / 3; // 1/3 of window height
+        int titleBarHeight = 40; // QML title bar height
+        int statusBarHeight = 30; // QML status bar height
+        int yPosition = windowHeight - dialogHeight - statusBarHeight;
+        
+        dlgMain->setGeometry(0, yPosition, windowWidth, dialogHeight);
+    };
+    
+    // 初始设置
+    updateDialogGeometry();
+    
+    // 监听窗口大小变化
+    QObject::connect(qmlWindow, &QWindow::widthChanged, updateDialogGeometry);
+    QObject::connect(qmlWindow, &QWindow::heightChanged, updateDialogGeometry);
     
     // 显示对话框
     dlgMain->show();

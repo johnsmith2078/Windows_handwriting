@@ -5,8 +5,8 @@ import QtQuick.Controls 2.15
 ApplicationWindow {
     id: mainWindow
     visible: true
-    width: 800
-    height: 600
+    width: 1024
+    height: 768
     title: qsTr("Windows手写识别 - QML容器")
     
     // 背景

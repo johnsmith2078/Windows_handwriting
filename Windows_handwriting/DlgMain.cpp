@@ -16,6 +16,7 @@ DlgMain::DlgMain(QWidget *parent)
     autoinput = false;
     ui->textEdit->setPlaceholderText("姓名");
     ui->textEdit->document()->setMaximumBlockCount(1);
+    m_lastFocusTextEdit = nullptr;
 }
 
 DlgMain::~DlgMain()
@@ -196,4 +197,13 @@ void DlgMain::SLOT_timeout()
     ui->label->clear();
 
     autoinput = true;
+}
+
+void DlgMain::setLastFocusTextEdit(QQuickItem *item)
+{
+    // 如果有文本输入框相应属性，则设置为焦点对象
+    if (item && item->property("text").isValid() && item->property("cursorPosition").isValid()) {
+        m_lastFocusTextEdit = item;
+        qDebug() << "设置焦点对象为：" << item->objectName();
+    }
 }

@@ -7,6 +7,7 @@
 #include <QTimer>
 #include <QTextCursor>
 #include <QDebug>
+#include <QQuickItem>
 #include "hand/handsinput.h"
 
 QT_BEGIN_NAMESPACE
@@ -28,6 +29,13 @@ public:
     bool autoinput;     //是否自动输入
     void input_word(QString new_word);  //输入文字
     ////////////
+    
+    QQuickItem* m_lastFocusTextEdit;
+    Q_INVOKABLE void setLastFocusTextEdit(QQuickItem *item);  //设置上次焦点的文本框，用于删除字符
+    
+    Q_PROPERTY(QQuickItem* lastFocusTextEdit READ lastFocusTextEdit WRITE setLastFocusTextEdit)
+    
+    QQuickItem* lastFocusTextEdit() const { return m_lastFocusTextEdit; }
 protected:
     void mouseReleaseEvent(QMouseEvent *e);
     void mousePressEvent(QMouseEvent *e);

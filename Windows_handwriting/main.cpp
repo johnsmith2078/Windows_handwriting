@@ -1,6 +1,7 @@
 #include "DlgMain.h"
 #include <QApplication>
 #include <QQmlApplicationEngine>
+#include <QQmlContext>
 #include <QQuickWindow>
 #include <QWindow>
 #include <QDebug>
@@ -25,6 +26,9 @@ int main(int argc, char *argv[])
     
     // 创建DlgMain对话框
     DlgMain *dlgMain = new DlgMain();
+    
+    // 注册dlgMain到QML上下文作为单例
+    engine.rootContext()->setContextProperty("dlgMain", dlgMain);
     
     // 设置DlgMain的父窗口为QML窗口
     dlgMain->setProperty("_q_embedded_native_parent_handle", QVariant(parent_HWND));

@@ -8,6 +8,11 @@ ApplicationWindow {
     width: 1024
     height: 768
     title: qsTr("Windows手写识别 - QML容器")
+
+    onActiveFocusItemChanged: {
+        dlgMain.setLastFocusTextEdit(activeFocusItem)
+        console.log("activeFocusItem changed:", activeFocusItem)
+    }
     
     // 背景
     Rectangle {

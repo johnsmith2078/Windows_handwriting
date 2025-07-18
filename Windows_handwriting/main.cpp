@@ -40,6 +40,7 @@ int main(int argc, char *argv[])
         int windowHeight = qmlWindow->height();
         int dialogHeight = windowHeight / 3; // 1/3 of window height
         int titleBarHeight = 40; // QML title bar height
+        int inputAreaHeight = 90; // Input area height (80 + 10 margin)
         int statusBarHeight = 30; // QML status bar height
         int yPosition = windowHeight - dialogHeight - statusBarHeight;
         

@@ -31,6 +31,37 @@ ApplicationWindow {
         }
     }
     
+    // 测试输入区域
+    Rectangle {
+        id: inputArea
+        width: parent.width
+        height: 80
+        anchors.top: titleBar.bottom
+        anchors.topMargin: 10
+        color: "transparent"
+        
+        Row {
+            anchors.centerIn: parent
+            spacing: 20
+            
+            TextField {
+                id: testInput1
+                width: 200
+                height: 40
+                placeholderText: "测试输入框 1"
+                font.pixelSize: 14
+            }
+            
+            TextField {
+                id: testInput2
+                width: 200
+                height: 40
+                placeholderText: "测试输入框 2"
+                font.pixelSize: 14
+            }
+        }
+    }
+    
     // 状态栏
     Rectangle {
         id: statusBar

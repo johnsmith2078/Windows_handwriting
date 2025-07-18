@@ -14,6 +14,13 @@ int main(int argc, char *argv[])
     QApplication app(argc, argv);
     
     QQmlApplicationEngine engine;
+    
+    // 创建DlgMain对话框
+    DlgMain *dlgMain = new DlgMain();
+    
+    // 注册dlgMain到QML上下文作为单例 - 必须在加载QML之前
+    engine.rootContext()->setContextProperty("dlgMain", dlgMain);
+    
     engine.load(QUrl(QStringLiteral("qrc:/main.qml")));
     if (engine.rootObjects().isEmpty())
         return -1;
@@ -23,12 +30,6 @@ int main(int argc, char *argv[])
     QWindow *qmlWindow = qobject_cast<QWindow *>(qmlObj);
     qmlWindow->setTitle("Windows手写识别");
     WId parent_HWND = qmlWindow->winId();
-    
-    // 创建DlgMain对话框
-    DlgMain *dlgMain = new DlgMain();
-    
-    // 注册dlgMain到QML上下文作为单例
-    engine.rootContext()->setContextProperty("dlgMain", dlgMain);
     
     // 设置DlgMain的父窗口为QML窗口
     dlgMain->setProperty("_q_embedded_native_parent_handle", QVariant(parent_HWND));

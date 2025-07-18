@@ -32,10 +32,8 @@ public:
     
     QQuickItem* m_lastFocusTextEdit;
     Q_INVOKABLE void setLastFocusTextEdit(QQuickItem *item);  //设置上次焦点的文本框，用于删除字符
-    
-    Q_PROPERTY(QQuickItem* lastFocusTextEdit READ lastFocusTextEdit WRITE setLastFocusTextEdit)
-    
-    QQuickItem* lastFocusTextEdit() const { return m_lastFocusTextEdit; }
+    void forceFocusLastTextEdit();  //强制焦点对象
+
 protected:
     void mouseReleaseEvent(QMouseEvent *e);
     void mousePressEvent(QMouseEvent *e);

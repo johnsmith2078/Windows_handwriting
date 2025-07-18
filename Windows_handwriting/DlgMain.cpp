@@ -14,8 +14,6 @@ DlgMain::DlgMain(QWidget *parent)
     connect(timer,SIGNAL(timeout()),this,SLOT(SLOT_timeout()));
     timer->setSingleShot(true);//只触发一次
     autoinput = false;
-    ui->textEdit->setPlaceholderText("姓名");
-    ui->textEdit->document()->setMaximumBlockCount(1);
     m_lastFocusTextEdit = nullptr;
 }
 
@@ -26,26 +24,23 @@ DlgMain::~DlgMain()
 
 void DlgMain::input_word(QString new_word)
 {
-    ui->textEdit->setFocus();//获取焦点
+    if(!m_lastFocusTextEdit)
+        return;
+        
     if(ui->Btn_word1->text() == "")
         return;
 
     if(autoinput == true)//如果已经自动输入，则删掉自动输入的，然后输入点击选择的
         on_Btn_delete_clicked();
 
-    QString str = ui->textEdit->toPlainText();
-
-    int pos = ui->textEdit->textCursor().position();
+    QString str = m_lastFocusTextEdit->property("text").toString();
+    int pos = m_lastFocusTextEdit->property("cursorPosition").toInt();
+    
     QString str_input = str.left(pos);
     str_input = str_input + new_word + str.right(str.length() - pos);
 
-    ui->textEdit->clear();
-    ui->textEdit->setFontUnderline(false);
-    ui->textEdit->setText(str_input);
-
-    QTextCursor cur = ui->textEdit->textCursor();
-    cur.setPosition(pos + 1);
-    ui->textEdit->setTextCursor(cur);
+    m_lastFocusTextEdit->setProperty("text", str_input);
+    m_lastFocusTextEdit->setProperty("cursorPosition", pos + 1);
 
     on_Btn_clear_clicked();
 }
@@ -87,72 +82,80 @@ void DlgMain::mouseReleaseEvent(QMouseEvent *e)
 
 void DlgMain::on_Btn_delete_clicked()
 {
-    ui->textEdit->setFocus();//获取焦点
-    int pos = ui->textEdit->textCursor().position();
+    if(!m_lastFocusTextEdit)
+        return;
+        
+    int pos = m_lastFocusTextEdit->property("cursorPosition").toInt();
     if(pos==0)
         return;
 
-    QString str_old = ui->textEdit->toPlainText();
+    QString str_old = m_lastFocusTextEdit->property("text").toString();
     QString str_new = "";
     if(!str_old.isEmpty())
     {
         str_new = str_old.left(pos-1) + str_old.right(str_old.length() - pos);
-        ui->textEdit->setFontUnderline(false);
-        ui->textEdit->setText(str_new);
-        QTextCursor cur = ui->textEdit->textCursor();
-        cur.setPosition(pos-1);
-        ui->textEdit->setTextCursor(cur);
+        m_lastFocusTextEdit->setProperty("text", str_new);
+        m_lastFocusTextEdit->setProperty("cursorPosition", pos-1);
     }
+    forceFocusLastTextEdit();
 }
 
 void DlgMain::on_Btn_word1_clicked()
 {
     input_word(QString::fromUtf8(QByteArray(tempRlt[0].rlt)));
+    forceFocusLastTextEdit();
 }
 
 void DlgMain::on_Btn_word2_clicked()
 {
     input_word(QString::fromUtf8(QByteArray(tempRlt[1].rlt)));
+    forceFocusLastTextEdit();
 }
 
 void DlgMain::on_Btn_word3_clicked()
 {
     input_word(QString::fromUtf8(QByteArray(tempRlt[2].rlt)));
+    forceFocusLastTextEdit();
 }
 
 void DlgMain::on_Btn_word4_clicked()
 {
     input_word(QString::fromUtf8(QByteArray(tempRlt[3].rlt)));
+    forceFocusLastTextEdit();
 }
 
 void DlgMain::on_Btn_word5_clicked()
 {
     input_word(QString::fromUtf8(QByteArray(tempRlt[4].rlt)));
+    forceFocusLastTextEdit();
 }
 
 void DlgMain::on_Btn_word6_clicked()
 {
     input_word(QString::fromUtf8(QByteArray(tempRlt[5].rlt)));
+    forceFocusLastTextEdit();
 }
 
 void DlgMain::on_Btn_word7_clicked()
 {
     input_word(QString::fromUtf8(QByteArray(tempRlt[6].rlt)));
+    forceFocusLastTextEdit();
 }
 
 void DlgMain::on_Btn_word8_clicked()
 {
     input_word(QString::fromUtf8(QByteArray(tempRlt[7].rlt)));
+    forceFocusLastTextEdit();
 }
 
 void DlgMain::on_Btn_word9_clicked()
 {
     input_word(QString::fromUtf8(QByteArray(tempRlt[8].rlt)));
+    forceFocusLastTextEdit();
 }
 
 void DlgMain::on_Btn_clear_clicked()
 {
-    ui->textEdit->setFocus();//获取焦点
     inputs.clear();// Only 删除笔触
     ui->label->clear();
 
@@ -167,36 +170,31 @@ void DlgMain::on_Btn_clear_clicked()
     ui->Btn_word9->setText("");
 
     tempRlt.clear();
+    forceFocusLastTextEdit();
 }
 
 void DlgMain::SLOT_timeout()
 {
+    if(!m_lastFocusTextEdit)
+        return;
+        
     if(ui->Btn_word1->text() == "")
         return;
-    QString str = ui->textEdit->toPlainText();
+        
+    QString str = m_lastFocusTextEdit->property("text").toString();
     QString str1 = QString::fromUtf8(QByteArray(tempRlt[0].rlt));
 
-    int pos = ui->textEdit->textCursor().position();
+    int pos = m_lastFocusTextEdit->property("cursorPosition").toInt();
 
-    ui->textEdit->clear();
-    ui->textEdit->setFontUnderline(false);
-    ui->textEdit->setText(str.left(pos));
-
-    ui->textEdit->moveCursor(QTextCursor::End);
-    ui->textEdit->setFontUnderline(true);
-    ui->textEdit->insertPlainText(str1);
-    ui->textEdit->setFontUnderline(false);
-
-    ui->textEdit->insertPlainText(str.right(str.length() - pos));
-
-    QTextCursor cur = ui->textEdit->textCursor();
-    cur.setPosition(pos + 1);
-    ui->textEdit->setTextCursor(cur);
+    QString newText = str.left(pos) + str1 + str.right(str.length() - pos);
+    m_lastFocusTextEdit->setProperty("text", newText);
+    m_lastFocusTextEdit->setProperty("cursorPosition", pos + 1);
 
     inputs.clear();// Only 删除笔触
     ui->label->clear();
 
     autoinput = true;
+    forceFocusLastTextEdit();
 }
 
 void DlgMain::setLastFocusTextEdit(QQuickItem *item)
@@ -204,6 +202,13 @@ void DlgMain::setLastFocusTextEdit(QQuickItem *item)
     // 如果有文本输入框相应属性，则设置为焦点对象
     if (item && item->property("text").isValid() && item->property("cursorPosition").isValid()) {
         m_lastFocusTextEdit = item;
-        qDebug() << "设置焦点对象为：" << item->objectName();
+    }
+}
+
+void DlgMain::forceFocusLastTextEdit()
+{
+    if (m_lastFocusTextEdit) {
+        m_lastFocusTextEdit->setProperty("focus", true);
+        m_lastFocusTextEdit->forceActiveFocus();
     }
 }

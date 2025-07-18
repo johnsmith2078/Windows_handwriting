@@ -11,7 +11,6 @@ ApplicationWindow {
 
     onActiveFocusItemChanged: {
         dlgMain.setLastFocusTextEdit(activeFocusItem)
-        console.log("activeFocusItem changed:", activeFocusItem)
     }
     
     // 背景

@@ -33,6 +33,8 @@ DlgMain::DlgMain(QWidget *parent)
     ui->Btn_word4->setFocusPolicy(Qt::NoFocus);
     ui->Btn_word5->setFocusPolicy(Qt::NoFocus);
     ui->Btn_word6->setFocusPolicy(Qt::NoFocus);
+    ui->Btn_left->setFocusPolicy(Qt::NoFocus);
+    ui->Btn_right->setFocusPolicy(Qt::NoFocus);
 }
 
 DlgMain::~DlgMain()
@@ -149,6 +151,34 @@ void DlgMain::on_Btn_word5_clicked()
 void DlgMain::on_Btn_word6_clicked()
 {
     input_word(QString::fromUtf8(QByteArray(tempRlt[5].rlt)));
+    forceFocusLastTextEdit();
+}
+
+void DlgMain::on_Btn_left_clicked()
+{
+    if(!m_lastFocusTextEdit)
+        return;
+        
+    int pos = m_lastFocusTextEdit->property("cursorPosition").toInt();
+    if(pos > 0)
+    {
+        m_lastFocusTextEdit->setProperty("cursorPosition", pos - 1);
+    }
+    forceFocusLastTextEdit();
+}
+
+void DlgMain::on_Btn_right_clicked()
+{
+    if(!m_lastFocusTextEdit)
+        return;
+        
+    int pos = m_lastFocusTextEdit->property("cursorPosition").toInt();
+    QString str = m_lastFocusTextEdit->property("text").toString();
+    
+    if(pos < str.length())
+    {
+        m_lastFocusTextEdit->setProperty("cursorPosition", pos + 1);
+    }
     forceFocusLastTextEdit();
 }
 

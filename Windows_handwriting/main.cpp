@@ -59,8 +59,8 @@ int main(int argc, char *argv[])
     QObject::connect(qmlWindow, &QWindow::widthChanged, updateDialogGeometry);
     QObject::connect(qmlWindow, &QWindow::heightChanged, updateDialogGeometry);
     
-    // 显示对话框
-    dlgMain->show();
+    // 初始隐藏对话框
+    dlgMain->hide();
     
     return app.exec();
 }

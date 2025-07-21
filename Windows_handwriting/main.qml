@@ -163,4 +163,65 @@ ApplicationWindow {
             font.pixelSize: 14
         }
     }
+    
+    // 浮动按钮
+    Rectangle {
+        id: floatingButton
+        width: 60
+        height: 60
+        radius: 30
+        // color: "#2196F3"
+        anchors.right: parent.right
+        anchors.bottom: statusBar.top
+        anchors.rightMargin: 20
+        anchors.bottomMargin: 20
+        z: 1000  // 确保始终在最上层
+        
+        layer.enabled: true
+        layer.effect: DropShadow {
+            horizontalOffset: 0
+            verticalOffset: 3
+            radius: 10
+            samples: 16
+            color: "#40000000"
+        }
+        
+        // 悬停效果
+        property bool hovered: false
+        color: hovered || floatingButtonMouseArea.pressed ? "#1976D2" : "#2196F3"
+        
+        Behavior on color {
+            ColorAnimation { duration: 200 }
+        }
+        
+        // 向上箭头
+        Text {
+            anchors.centerIn: parent
+            text: "↑"
+            color: "white"
+            font.pixelSize: 28
+            font.bold: true
+        }
+        
+        MouseArea {
+            id: floatingButtonMouseArea
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            
+            onEntered: parent.hovered = true
+            onExited: parent.hovered = false
+            
+            onClicked: {
+                // 切换手写键盘显示状态
+                dlgMain.toggleVisibility()
+            }
+        }
+        
+        // 点击动画
+        scale: floatingButtonMouseArea.pressed ? 0.9 : 1.0
+        Behavior on scale {
+            NumberAnimation { duration: 100 }
+        }
+    }
 }

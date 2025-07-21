@@ -301,3 +301,15 @@ void DlgMain::clearCandidateButtons()
     ui->Btn_word5->setText("");
     ui->Btn_word6->setText("");
 }
+
+void DlgMain::toggleVisibility()
+{
+    if (isVisible()) {
+        hide();
+    } else {
+        show();
+        if (m_lastFocusTextEdit) {
+            forceFocusLastTextEdit();
+        }
+    }
+}

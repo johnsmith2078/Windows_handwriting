@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Find required Qt6 components
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets AxContainer Quick Qml)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets AxContainer Quick Qml Core5Compat)
 
 # Enable Qt MOC, UIC, and RCC
 set(CMAKE_AUTOMOC ON)
@@ -49,6 +49,7 @@ target_link_libraries(${PROJECT_NAME}
     Qt6::AxContainer
     Qt6::Quick
     Qt6::Qml
+    Qt6::Core5Compat
 )
 
 # Include directories

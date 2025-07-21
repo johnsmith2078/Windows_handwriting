@@ -1,6 +1,7 @@
 import QtQuick 2.15
 import QtQuick.Window 2.15
 import QtQuick.Controls 2.15
+import Qt5Compat.GraphicalEffects
 
 ApplicationWindow {
     id: mainWindow
@@ -16,7 +17,10 @@ ApplicationWindow {
     // 背景
     Rectangle {
         anchors.fill: parent
-        color: "#f0f0f0"
+        gradient: Gradient {
+            GradientStop { position: 0.0; color: "#f5f5f5" }
+            GradientStop { position: 1.0; color: "#e8e8e8" }
+        }
     }
     
     // 标题栏
@@ -39,29 +43,105 @@ ApplicationWindow {
     Rectangle {
         id: inputArea
         width: parent.width
-        height: 80
+        height: 200
         anchors.top: titleBar.bottom
-        anchors.topMargin: 10
+        anchors.topMargin: 20
         color: "transparent"
         
-        Row {
+        Column {
             anchors.centerIn: parent
             spacing: 20
             
-            TextField {
-                id: testInput1
-                width: 200
-                height: 40
-                placeholderText: "测试输入框 1"
-                font.pixelSize: 14
+            // 自定义样式的输入框1
+            Rectangle {
+                id: inputBox1
+                width: 300
+                height: 60
+                radius: 30
+                color: "white"
+                border.color: testInput1.activeFocus ? "#2196F3" : "#e0e0e0"
+                border.width: testInput1.activeFocus ? 2 : 1
+                
+                layer.enabled: true
+                layer.effect: DropShadow {
+                    horizontalOffset: 0
+                    verticalOffset: 2
+                    radius: testInput1.activeFocus ? 8 : 4
+                    samples: 16
+                    color: testInput1.activeFocus ? "#402196F3" : "#20000000"
+                    Behavior on radius { NumberAnimation { duration: 200 } }
+                }
+                
+                Behavior on border.color {
+                    ColorAnimation { duration: 200 }
+                }
+                
+                TextField {
+                    id: testInput1
+                    anchors.fill: parent
+                    anchors.leftMargin: 20
+                    anchors.rightMargin: 20
+                    anchors.topMargin: 10
+                    anchors.bottomMargin: 10
+                    placeholderText: "请输入文本..."
+                    font.pixelSize: 18
+                    font.family: "Microsoft YaHei"
+                    color: "#333333"
+                    verticalAlignment: TextInput.AlignVCenter
+                    selectByMouse: true
+                    
+                    background: Rectangle {
+                        color: "transparent"
+                    }
+                    
+                    placeholderTextColor: "#999999"
+                }
             }
             
-            TextField {
-                id: testInput2
-                width: 200
-                height: 40
-                placeholderText: "测试输入框 2"
-                font.pixelSize: 14
+            // 自定义样式的输入框2
+            Rectangle {
+                id: inputBox2
+                width: 300
+                height: 60
+                radius: 30
+                color: "white"
+                border.color: testInput2.activeFocus ? "#2196F3" : "#e0e0e0"
+                border.width: testInput2.activeFocus ? 2 : 1
+                
+                layer.enabled: true
+                layer.effect: DropShadow {
+                    horizontalOffset: 0
+                    verticalOffset: 2
+                    radius: testInput2.activeFocus ? 8 : 4
+                    samples: 16
+                    color: testInput2.activeFocus ? "#402196F3" : "#20000000"
+                    Behavior on radius { NumberAnimation { duration: 200 } }
+                }
+                
+                Behavior on border.color {
+                    ColorAnimation { duration: 200 }
+                }
+                
+                TextField {
+                    id: testInput2
+                    anchors.fill: parent
+                    anchors.leftMargin: 20
+                    anchors.rightMargin: 20
+                    anchors.topMargin: 10
+                    anchors.bottomMargin: 10
+                    placeholderText: "输入更多内容..."
+                    font.pixelSize: 18
+                    font.family: "Microsoft YaHei"
+                    color: "#333333"
+                    verticalAlignment: TextInput.AlignVCenter
+                    selectByMouse: true
+                    
+                    background: Rectangle {
+                        color: "transparent"
+                    }
+                    
+                    placeholderTextColor: "#999999"
+                }
             }
         }
     }

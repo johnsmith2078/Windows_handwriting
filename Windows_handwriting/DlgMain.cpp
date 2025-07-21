@@ -119,6 +119,7 @@ void DlgMain::on_Btn_delete_clicked()
         m_lastFocusTextEdit->setProperty("cursorPosition", pos-1);
     }
     forceFocusLastTextEdit();
+    clearCandidateButtons();
 }
 
 void DlgMain::on_Btn_word1_clicked()
@@ -222,6 +223,10 @@ void DlgMain::setLastFocusTextEdit(QQuickItem *item)
 {
     // 如果有文本输入框相应属性，则设置为焦点对象
     if (item && item->property("text").isValid() && item->property("cursorPosition").isValid()) {
+        // 如果焦点改变到不同的输入框，清空候选字
+        if (m_lastFocusTextEdit != item) {
+            clearCandidateButtons();
+        }
         m_lastFocusTextEdit = item;
     }
 }
@@ -250,4 +255,17 @@ void DlgMain::forceFocusLastTextEdit()
             }
         });
     }
+}
+
+void DlgMain::clearCandidateButtons()
+{
+    ui->Btn_word1->setText("");
+    ui->Btn_word2->setText("");
+    ui->Btn_word3->setText("");
+    ui->Btn_word4->setText("");
+    ui->Btn_word5->setText("");
+    ui->Btn_word6->setText("");
+    ui->Btn_word7->setText("");
+    ui->Btn_word8->setText("");
+    ui->Btn_word9->setText("");
 }

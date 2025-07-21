@@ -46,9 +46,6 @@ private slots:
     void on_Btn_word4_clicked();
     void on_Btn_word5_clicked();
     void on_Btn_word6_clicked();
-    void on_Btn_word7_clicked();
-    void on_Btn_word8_clicked();
-    void on_Btn_word9_clicked();
     //重写
     void on_Btn_clear_clicked();
     void SLOT_timeout();//自动输入槽

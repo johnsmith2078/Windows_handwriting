@@ -33,9 +33,6 @@ DlgMain::DlgMain(QWidget *parent)
     ui->Btn_word4->setFocusPolicy(Qt::NoFocus);
     ui->Btn_word5->setFocusPolicy(Qt::NoFocus);
     ui->Btn_word6->setFocusPolicy(Qt::NoFocus);
-    ui->Btn_word7->setFocusPolicy(Qt::NoFocus);
-    ui->Btn_word8->setFocusPolicy(Qt::NoFocus);
-    ui->Btn_word9->setFocusPolicy(Qt::NoFocus);
 }
 
 DlgMain::~DlgMain()
@@ -95,9 +92,6 @@ void DlgMain::mouseReleaseEvent(QMouseEvent *e)
         ui->Btn_word4->setText(QString::fromUtf8(QByteArray(tempRlt[3].rlt)));
         ui->Btn_word5->setText(QString::fromUtf8(QByteArray(tempRlt[4].rlt)));
         ui->Btn_word6->setText(QString::fromUtf8(QByteArray(tempRlt[5].rlt)));
-        ui->Btn_word7->setText(QString::fromUtf8(QByteArray(tempRlt[6].rlt)));
-        ui->Btn_word8->setText(QString::fromUtf8(QByteArray(tempRlt[7].rlt)));
-        ui->Btn_word9->setText(QString::fromUtf8(QByteArray(tempRlt[8].rlt)));
     }
 }
 
@@ -158,24 +152,6 @@ void DlgMain::on_Btn_word6_clicked()
     forceFocusLastTextEdit();
 }
 
-void DlgMain::on_Btn_word7_clicked()
-{
-    input_word(QString::fromUtf8(QByteArray(tempRlt[6].rlt)));
-    forceFocusLastTextEdit();
-}
-
-void DlgMain::on_Btn_word8_clicked()
-{
-    input_word(QString::fromUtf8(QByteArray(tempRlt[7].rlt)));
-    forceFocusLastTextEdit();
-}
-
-void DlgMain::on_Btn_word9_clicked()
-{
-    input_word(QString::fromUtf8(QByteArray(tempRlt[8].rlt)));
-    forceFocusLastTextEdit();
-}
-
 void DlgMain::on_Btn_clear_clicked()
 {
     inputs.clear();// Only 删除笔触
@@ -187,9 +163,6 @@ void DlgMain::on_Btn_clear_clicked()
     ui->Btn_word4->setText("");
     ui->Btn_word5->setText("");
     ui->Btn_word6->setText("");
-    ui->Btn_word7->setText("");
-    ui->Btn_word8->setText("");
-    ui->Btn_word9->setText("");
 
     tempRlt.clear();
     forceFocusLastTextEdit();
@@ -265,7 +238,4 @@ void DlgMain::clearCandidateButtons()
     ui->Btn_word4->setText("");
     ui->Btn_word5->setText("");
     ui->Btn_word6->setText("");
-    ui->Btn_word7->setText("");
-    ui->Btn_word8->setText("");
-    ui->Btn_word9->setText("");
 }

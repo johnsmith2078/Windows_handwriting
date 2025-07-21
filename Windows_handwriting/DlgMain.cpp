@@ -133,10 +133,12 @@ void DlgMain::on_Btn_enter_clicked()
     m_lastFocusTextEdit->setProperty("cursorPosition", pos + 1);
     
     forceFocusLastTextEdit();
+    clearCandidateButtons();
 }
 
 void DlgMain::on_Btn_hide_clicked()
 {
+    clearCandidateButtons();
     // Hide the entire dialog window
     this->hide();
     
@@ -193,6 +195,7 @@ void DlgMain::on_Btn_left_clicked()
         m_lastFocusTextEdit->setProperty("cursorPosition", pos - 1);
     }
     forceFocusLastTextEdit();
+    clearCandidateButtons();
 }
 
 void DlgMain::on_Btn_right_clicked()
@@ -208,6 +211,7 @@ void DlgMain::on_Btn_right_clicked()
         m_lastFocusTextEdit->setProperty("cursorPosition", pos + 1);
     }
     forceFocusLastTextEdit();
+    clearCandidateButtons();
 }
 
 void DlgMain::on_Btn_clear_clicked()

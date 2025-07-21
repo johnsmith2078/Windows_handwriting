@@ -40,6 +40,8 @@ protected:
     void mousePressEvent(QMouseEvent *e);
 private slots:
     void on_Btn_delete_clicked();
+    void on_Btn_enter_clicked();
+    void on_Btn_hide_clicked();
     void on_Btn_word1_clicked();
     void on_Btn_word2_clicked();
     void on_Btn_word3_clicked();

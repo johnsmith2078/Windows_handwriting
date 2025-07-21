@@ -27,6 +27,8 @@ DlgMain::DlgMain(QWidget *parent)
     // 设置所有按钮不获取焦点
     ui->Btn_delete->setFocusPolicy(Qt::NoFocus);
     ui->Btn_clear->setFocusPolicy(Qt::NoFocus);
+    ui->Btn_enter->setFocusPolicy(Qt::NoFocus);
+    ui->Btn_hide->setFocusPolicy(Qt::NoFocus);
     ui->Btn_word1->setFocusPolicy(Qt::NoFocus);
     ui->Btn_word2->setFocusPolicy(Qt::NoFocus);
     ui->Btn_word3->setFocusPolicy(Qt::NoFocus);
@@ -116,6 +118,32 @@ void DlgMain::on_Btn_delete_clicked()
     }
     forceFocusLastTextEdit();
     clearCandidateButtons();
+}
+
+void DlgMain::on_Btn_enter_clicked()
+{
+    if(!m_lastFocusTextEdit)
+        return;
+        
+    QString str = m_lastFocusTextEdit->property("text").toString();
+    int pos = m_lastFocusTextEdit->property("cursorPosition").toInt();
+    
+    QString newText = str.left(pos) + "\n" + str.right(str.length() - pos);
+    m_lastFocusTextEdit->setProperty("text", newText);
+    m_lastFocusTextEdit->setProperty("cursorPosition", pos + 1);
+    
+    forceFocusLastTextEdit();
+}
+
+void DlgMain::on_Btn_hide_clicked()
+{
+    // Hide the entire dialog window
+    this->hide();
+    
+    // Restore focus to the last text edit if available
+    if (m_lastFocusTextEdit) {
+        forceFocusLastTextEdit();
+    }
 }
 
 void DlgMain::on_Btn_word1_clicked()

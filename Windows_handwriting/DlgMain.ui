@@ -131,6 +131,24 @@
          </property>
         </widget>
        </item>
+       <item>
+        <widget class="QPushButton" name="Btn_enter">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>40</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <pointsize>12</pointsize>
+          </font>
+         </property>
+         <property name="text">
+          <string>回车</string>
+         </property>
+        </widget>
+       </item>
       </layout>
      </item>
      <item>
@@ -347,19 +365,6 @@
         </widget>
        </item>
        <item>
-        <spacer name="horizontalSpacer">
-         <property name="orientation">
-          <enum>Qt::Orientation::Horizontal</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>40</width>
-           <height>20</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-       <item>
         <widget class="QPushButton" name="Btn_right">
          <property name="minimumSize">
           <size>
@@ -381,6 +386,33 @@
          </property>
          <property name="text">
           <string>&gt;</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="Btn_hide">
+         <property name="minimumSize">
+          <size>
+           <width>60</width>
+           <height>40</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>80</width>
+           <height>50</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <pointsize>12</pointsize>
+          </font>
+         </property>
+         <property name="text">
+          <string>隐藏</string>
+         </property>
+         <property name="toolTip">
+          <string>隐藏键盘</string>
          </property>
         </widget>
        </item>

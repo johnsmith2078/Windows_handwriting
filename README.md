@@ -1,16 +1,25 @@
 # QT集成Windows手写输入法
 
-> 关键词：qt、手写输入法、顾客签名
+> 关键词：qt、手写输入法、手写识别、QML、Qt Widgets
 >
-> 此 Demo 是利用 windows Tablet_PC_SDK 版本，实现的在Windows下实现手写识别，截签名按钮是将签名的区域截取保存成png图片，整体效果如下：
+> 此 Demo 是利用 Windows Tablet PC SDK，在Windows下实现手写识别功能。项目采用混合架构：QML作为现代化容器窗口，嵌入传统Qt Widgets实现手写输入界面。
 
-![效果](效果.gif)
+![screenshot](screenshot.png)
+
+## 主要功能
+
+1. **手写识别**：基于Windows Ink API实现的高精度手写识别
+2. **候选字选择**：提供6个候选字供用户快速选择
+3. **光标控制**：左右箭头按钮用于精确控制输入光标位置
+4. **隐藏/显示**：支持通过悬浮按钮快速切换手写键盘的显示状态
+5. **现代化UI**：QML提供的美观界面，包含阴影、渐变、动画效果
 
 ## 简介
 
-1. 此Demo使用QT Creator 4.11.0, Based on Qt 5.14.0 编写，大部分qt版本均适用。
-2. 开发编译时，需要安装 Tablet_PC_SDK，开发完毕后，实际部署时，不需要安装此SDK。
-3. Demo源码链接在本文最后提供。
+1. 此Demo使用Qt 6.8.1编写，采用CMake构建系统，支持Qt 6.x版本。
+2. 项目架构：QML容器 + 嵌入式Qt Widgets对话框 + Windows Ink API。
+3. 开发编译时需要安装 Tablet PC SDK，实际部署时不需要安装此SDK。
+4. 支持手写识别、候选字选择、光标控制等功能。
 
 ## 使用步骤
 
@@ -22,11 +31,13 @@
    https://getintopc.com/softwares/development/microsoft-tablet-pc-sdk-free-download/
    ```
 
-2. 在.pro中加入：
+2. CMake配置（CMakeLists.txt）：
 
-   ```
-   QT       += axcontainer
-   INCLUDEPATH +=C:\MicrosoftTablet\Include  //此为SDK安装地址，注意不要使用默认的，因为有的QT不支持中文的（）
+   ```cmake
+   find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets AxContainer Quick Qml Core5Compat)
+   target_include_directories(${PROJECT_NAME} PRIVATE
+       C:/MicrosoftTablet/Include  # SDK安装路径
+   )
    ```
 
 3. 在头文件中需包含以下头文件：
@@ -47,7 +58,29 @@
    59行：//void * __RPC_USER MIDL_user_allocate(size_t);
    ```
 
-5. 编译通过后，即可运行。
+5. 编译运行：
+
+   ```bash
+   # 配置项目（从项目根目录）
+   cmake -B build -G "MinGW Makefiles"
+   
+   # 构建项目
+   cmake --build build
+   
+   # 可执行文件输出到：build/bin/Windows_handwriting.exe
+   ```
+
+## 项目结构
+
+```
+Windows_handwriting/
+├── CMakeLists.txt      # CMake构建配置
+├── main.cpp           # 应用入口，设置QML容器并嵌入Widget
+├── main.qml           # QML容器窗口
+├── DlgMain.cpp/h/ui   # 主对话框实现和手写区域
+└── hand/
+    └── handsinput.cpp/h  # Windows Ink API封装
+```
 
 ## 核心代码
 
